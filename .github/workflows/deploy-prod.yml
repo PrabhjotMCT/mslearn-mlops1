@@ -1,8 +1,7 @@
 name: Deploy model to online endpoint (PR comment)
 
 on:
-  issue_comment:
-    types: [created]
+  workflow_dispatch: 
 
 permissions:
   contents: read
@@ -11,18 +10,15 @@ permissions:
 
 jobs:
   deploy-prod:
-    if: >-
-      github.event.issue.pull_request != null &&
-      contains(github.event.comment.body, '/deploy-prod')
     runs-on: ubuntu-latest
     environment: prod
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: refs/pull/${{ github.event.issue.number }}/head
-
+      - name: Check out repository
+        uses: actions/checkout@v4
+        
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
